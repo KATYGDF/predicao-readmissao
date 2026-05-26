@@ -17,10 +17,8 @@ data/processed/*
 !data/raw/.gitkeep
 !data/processed/.gitkeep
 
-# Modelos
-models/*.pkl
-models/*.joblib
-!models/.gitkeep
+# Modelos — incluímos os .pkl pois são pequenos (~840KB) e necessários para o deploy
+# Se forem ficar grandes no futuro, usar Git LFS ou hospedar em outro lugar.
 
 # IDE / ferramentas locais
 .vscode/

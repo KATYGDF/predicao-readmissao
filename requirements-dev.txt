@@ -1,0 +1,8 @@
+# Dependências adicionais para desenvolvimento (notebooks, EDA, treino).
+# Instalar após requirements.txt:
+#   pip install -r requirements.txt -r requirements-dev.txt
+optuna>=3.5
+seaborn>=0.13
+jupyter>=1.0
+ucimlrepo>=0.0.7
+pytest>=8.0
