@@ -39,63 +39,69 @@ st.set_page_config(
 CUSTOM_CSS = """
 <style>
   :root {
-    --blue-50:  #EFF6FF;
-    --blue-100: #DBEAFE;
-    --blue-200: #BFDBFE;
-    --blue-500: #3B82F6;
-    --blue-600: #2563EB;
-    --blue-700: #1D4ED8;
-    --blue-900: #1E3A8A;
-    --slate-50: #F8FAFC;
-    --slate-200: #E2E8F0;
-    --slate-500: #64748B;
-    --slate-700: #334155;
-    --slate-900: #0F172A;
-    --risk-low:  #10B981;
-    --risk-mid:  #F59E0B;
-    --risk-high: #EF4444;
+    --brand:       #254061;
+    --brand-soft:  #DDE5EF;
+    --brand-bg:    #F2F5F9;
+    --slate-50:    #F8FAFC;
+    --slate-200:   #E2E8F0;
+    --slate-500:   #64748B;
+    --slate-700:   #334155;
+    --slate-900:   #0F172A;
+    --risk-low:    #10B981;
+    --risk-mid:    #F59E0B;
+    --risk-high:   #EF4444;
   }
 
   /* Esconder menu padrão e footer */
   #MainMenu, footer, header[data-testid="stHeader"] {visibility: hidden;}
 
   /* Conteúdo principal — mais respiro no topo */
-  .block-container {padding-top: 1.5rem !important; max-width: 1280px;}
+  .block-container {padding-top: 2rem !important; max-width: 1280px;}
 
-  /* Hero header */
+  /* Hero — sem card, apenas tipografia */
   .hero {
-    background: linear-gradient(135deg, var(--blue-700) 0%, var(--blue-900) 100%);
-    color: white;
-    padding: 32px 36px;
-    border-radius: 16px;
-    box-shadow: 0 10px 25px -10px rgba(30, 58, 138, 0.4);
-    margin-bottom: 24px;
+    margin-bottom: 28px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--slate-200);
   }
   .hero h1 {
-    font-size: 32px;
+    font-size: 34px;
     font-weight: 700;
-    margin: 0 0 8px 0;
-    color: white;
+    margin: 0 0 10px 0;
+    color: var(--brand);
     letter-spacing: -0.02em;
+    line-height: 1.15;
   }
   .hero p {
     font-size: 15px;
-    opacity: 0.92;
+    color: var(--slate-700);
     margin: 0;
-    max-width: 780px;
-    line-height: 1.55;
+    max-width: 820px;
+    line-height: 1.6;
   }
   .hero .badge {
     display: inline-block;
-    background: rgba(255,255,255,0.18);
-    backdrop-filter: blur(8px);
+    background: var(--brand-soft);
+    color: var(--brand);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .chip-warn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #FEF3C7;
+    color: #92400E;
     padding: 4px 12px;
     border-radius: 999px;
     font-size: 12px;
     font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    margin-bottom: 12px;
+    margin-top: 14px;
   }
 
   /* Cards */
@@ -169,15 +175,15 @@ CUSTOM_CSS = """
     margin-top: 16px;
   }
   .metric-tile {
-    background: var(--blue-50);
-    border: 1px solid var(--blue-100);
+    background: var(--brand-bg);
+    border: 1px solid var(--brand-soft);
     border-radius: 12px;
     padding: 16px;
   }
   .metric-label {
     font-size: 12px;
-    color: var(--blue-700);
-    font-weight: 600;
+    color: var(--brand);
+    font-weight: 700;
     letter-spacing: 0.04em;
     text-transform: uppercase;
     margin-bottom: 4px;
@@ -185,7 +191,7 @@ CUSTOM_CSS = """
   .metric-value {
     font-size: 22px;
     font-weight: 700;
-    color: var(--slate-900);
+    color: var(--brand);
     line-height: 1.1;
   }
   .metric-help {
@@ -194,6 +200,9 @@ CUSTOM_CSS = """
     margin-top: 4px;
   }
 
+  /* Card-title em azul-petróleo */
+  .card-title {color: var(--brand) !important;}
+
   /* Sidebar */
   section[data-testid="stSidebar"] {
     background: var(--slate-50);
@@ -201,7 +210,7 @@ CUSTOM_CSS = """
   }
   section[data-testid="stSidebar"] h2,
   section[data-testid="stSidebar"] h3 {
-    color: var(--blue-900);
+    color: var(--brand);
     font-size: 14px !important;
     font-weight: 700 !important;
     text-transform: uppercase;
@@ -209,35 +218,21 @@ CUSTOM_CSS = """
     margin-top: 18px !important;
     margin-bottom: 8px !important;
     padding-bottom: 6px;
-    border-bottom: 2px solid var(--blue-200);
+    border-bottom: 2px solid var(--brand-soft);
   }
 
-  /* Sliders em azul */
-  div[data-baseweb="slider"] [data-testid="stSliderTickBar"] {background: var(--blue-100);}
-  div[data-baseweb="slider"] [role="slider"] {background: var(--blue-600) !important;}
+  /* Sliders no tom da marca */
+  div[data-baseweb="slider"] [data-testid="stSliderTickBar"] {background: var(--brand-soft);}
+  div[data-baseweb="slider"] [role="slider"] {background: var(--brand) !important;}
 
   /* Sub-header das seções principais */
   h2.section-title {
     font-size: 18px;
-    color: var(--slate-900);
+    color: var(--brand);
     font-weight: 700;
     margin: 28px 0 14px 0;
     padding-left: 12px;
-    border-left: 4px solid var(--blue-600);
-  }
-
-  /* Disclaimer chip */
-  .chip-warn {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: #FEF3C7;
-    color: #92400E;
-    padding: 4px 12px;
-    border-radius: 999px;
-    font-size: 12px;
-    font-weight: 600;
-    margin-top: 12px;
+    border-left: 4px solid var(--brand);
   }
 </style>
 """
@@ -283,7 +278,7 @@ st.markdown(
 # ---------------------------------------------------------------------------
 with st.sidebar:
     st.markdown(
-        '<div style="font-size:18px;font-weight:700;color:#1E3A8A;margin-bottom:4px;">'
+        '<div style="font-size:18px;font-weight:700;color:#254061;margin-bottom:4px;">'
         '👤 Características do paciente</div>'
         '<div style="font-size:12px;color:#64748B;margin-bottom:8px;">'
         'Campos não preenchidos usam valores típicos do treino.</div>',
