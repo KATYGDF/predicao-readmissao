@@ -2,6 +2,10 @@
 
 > Modelo de machine learning para prever risco de readmissão hospitalar não-planejada em até 30 dias após a alta, usando dados de pacientes diabéticos. Pipeline completo: EDA → pré-processamento → modelagem (XGBoost + Optuna) → calibração → interpretabilidade (SHAP) → demo Streamlit.
 
+**👉 [Acesse a demo ao vivo](https://predicao-readmissao-hospitalar.streamlit.app/)**
+
+[![Demo](https://img.shields.io/badge/🚀_Demo_ao_vivo-Streamlit-254061?style=for-the-badge)](https://predicao-readmissao-hospitalar.streamlit.app/)
+
 [![Python](https://img.shields.io/badge/python-3.12-blue.svg)](https://www.python.org/)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![scikit-learn](https://img.shields.io/badge/scikit--learn-1.8-orange)](https://scikit-learn.org/)
@@ -79,7 +83,7 @@ Aplicação Streamlit permite inserir características de um paciente e receber:
 streamlit run app/streamlit_app.py
 ```
 
-**Demo online:** _link do Hugging Face Spaces aqui após deploy_
+**🚀 Demo online:** **https://predicao-readmissao-hospitalar.streamlit.app/**
 
 ## 🛠️ Como executar localmente
 
